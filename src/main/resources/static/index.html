@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Traffic Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🚦</span>
+        <span>TrafficIQ</span>
+      </div>
+      <span class="badge">Live Dashboard</span>
+    </div>
+  </header>
+
+  <!-- Stats Cards -->
+  <section class="stats-grid">
+
+    <div class="card card-blue">
+      <div class="card-label">Total Violations</div>
+      <div class="card-value" id="totalViolations">--</div>
+      <div class="card-sub">All recorded incidents</div>
+      <div class="card-icon">🚨</div>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-label">Total Fine Collected</div>
+      <div class="card-value" id="totalFine">--</div>
+      <div class="card-sub">Cumulative penalties</div>
+      <div class="card-icon">💰</div>
+    </div>
+
+    <div class="card card-red">
+      <div class="card-label">Highest Speed</div>
+      <div class="card-value" id="highestSpeed">--</div>
+      <div class="card-sub">Peak recorded speed</div>
+      <div class="card-icon">⚡</div>
+    </div>
+
+  </section>
+
+  <!-- Add Violation Form -->
+  <section class="form-section">
+    <div class="form-card">
+      <h2 class="form-title">Record New Violation</h2>
+      <p class="form-desc">Enter vehicle details below. Fine is auto-calculated.</p>
+
+      <div class="form-body">
+
+        <div class="field">
+          <label for="vehicleNumber">Vehicle Number</label>
+          <input type="text" id="vehicleNumber" placeholder="e.g. MH12AB1234" />
+        </div>
+
+        <div class="field">
+          <label for="speed">Speed (km/h)</label>
+          <input type="number" id="speed" placeholder="e.g. 95" min="0" oninput="previewFine()" />
+        </div>
+
+        <div class="fine-preview" id="finePreview" style="display:none;">
+          <span class="fine-label">Calculated Fine:</span>
+          <span class="fine-amount" id="fineAmount">₹0</span>
+        </div>
+
+        <button class="btn-submit" onclick="submitViolation()">Submit Violation</button>
+
+        <div class="msg" id="msg"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

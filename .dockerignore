@@ -1,0 +1,8 @@
+.git
+.idea
+target/
+*.iml
+*.log
+mysql/
+mysql.zip
+frontend/
